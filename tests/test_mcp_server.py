@@ -35,11 +35,11 @@ def test_initialize_handshake():
     assert "tools" in resp["result"]["capabilities"]
 
 
-def test_tools_list_contains_all_seven_tools():
+def test_tools_list_contains_all_nine_tools():
     resp = handle_rpc_message({"jsonrpc": "2.0", "id": 2, "method": "tools/list"})
     tools = resp["result"]["tools"]
     names = [t["name"] for t in tools]
-    assert len(tools) == len(TOOLS) == 7
+    assert len(tools) == len(TOOLS) == 9
     for expected in [
         "get_x402_catalog",
         "csv_pii_audit",
@@ -48,6 +48,8 @@ def test_tools_list_contains_all_seven_tools():
         "solidity_security_scan",
         "evm_tx_preflight",
         "token_allowance_risk",
+        "evm_token_deep_intel",
+        "domain_trust_geo_intel",
     ]:
         assert expected in names
 

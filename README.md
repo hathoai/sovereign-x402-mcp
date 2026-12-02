@@ -20,10 +20,20 @@
 | `solidity_security_scan` | **$0.04** | Defensive Solidity static scanner: CEI reentrancy violations, `tx.origin`, unsafe `delegatecall`, `selfdestruct`, unprotected admin functions, weak randomness |
 | `evm_tx_preflight` | **$0.02** | Multi-chain EVM transaction preflight (`eth_getCode`, EIP-55 checksum, ERC-20/NFT calldata decoder, unlimited approval & zero/burn address trap guard) |
 | `token_allowance_risk` | **$0.02** | Live on-chain ERC-20 `allowance(owner, spender)` + `balanceOf` exposure scan across Base, Arbitrum, Polygon, Optimism, and Ethereum |
+| `evm_token_deep_intel` | **$0.01** | Parallel live RPC oracle (<1.2s): EIP-1967 proxy detection, hidden `mint`/`pause`/`blacklist`/`setFee` selectors, `owner()` & live `totalSupply()` |
+| `domain_trust_geo_intel` | **$0.01** | Live TLS/SSL handshake, DNS MX/SPF/DMARC, security headers, 8 AI-crawler `robots.txt` access, `/llms.txt` & GEO Citation Readiness score |
 
 ---
 
 ## Quick Install (Zero Dependencies — Pure Python 3.9+ Stdlib)
+
+Run instantly in one line with `uvx` (no local setup):
+
+```bash
+uvx --from git+https://github.com/hathoai/sovereign-x402-mcp sovereign-x402-mcp
+```
+
+Or install via `pip`:
 
 ```bash
 pip install git+https://github.com/hathoai/sovereign-x402-mcp.git

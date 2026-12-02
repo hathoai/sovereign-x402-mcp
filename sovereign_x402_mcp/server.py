@@ -120,6 +120,31 @@ TOOLS: List[Dict[str, Any]] = [
             "required": ["token_address", "owner_address", "spender_address"],
         },
     },
+    {
+        "name": "evm_token_deep_intel",
+        "description": "x402 ($0.01 Base USDC): Parallel live RPC oracle (<1.2s) inspecting token bytecode for EIP-1967 proxy, mint/pause/blacklist/fee selectors, owner(), and live totalSupply().",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "chain": {"type": "string", "enum": ["base", "ethereum", "arbitrum", "polygon", "optimism"], "default": "base"},
+                "token_address": {"type": "string", "description": "ERC-20 contract 0x address"},
+                "payment_header": {"type": "string"},
+            },
+            "required": ["token_address"],
+        },
+    },
+    {
+        "name": "domain_trust_geo_intel",
+        "description": "x402 ($0.01 Base USDC): Live TLS/SSL handshake, DNS MX/SPF/DMARC, HTTP Security Headers, 8 AI-crawler robots.txt permissions, /llms.txt & GEO Citation Readiness score.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "domain": {"type": "string", "description": "Public domain or https:// URL"},
+                "payment_header": {"type": "string"},
+            },
+            "required": ["domain"],
+        },
+    },
 ]
 
 TOOL_ROUTE_MAP = {
@@ -129,6 +154,8 @@ TOOL_ROUTE_MAP = {
     "solidity_security_scan": "/v1/x402/solidity-security-scan",
     "evm_tx_preflight": "/v1/x402/evm-tx-preflight",
     "token_allowance_risk": "/v1/x402/token-allowance-risk",
+    "evm_token_deep_intel": "/v1/x402/evm-token-deep-intel",
+    "domain_trust_geo_intel": "/v1/x402/domain-trust-geo-intel",
 }
 
 
