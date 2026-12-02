@@ -92,4 +92,8 @@ Or without installing globally:
 pytest -q
 ```
 
+## Glama MCP Directory
+
+Inspect tool schemas, quality score, and test interactively via [Glama MCP Server Listing](https://glama.ai/mcp/servers/@hathoai/sovereign-x402-mcp) and [MCP Inspector](https://glama.ai/mcp/inspector).
+
 MIT Licensed. Built by [Sovereign Engineering Studio](https://hathoai.github.io/).
