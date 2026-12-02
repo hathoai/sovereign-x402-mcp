@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sovereign-x402-mcp"
+version = "1.0.0"
+description = "Zero-dependency MCP server exposing 6 deterministic Data, SEO, Log Forensics & Web3 Security APIs payable via x402 Base Mainnet USDC."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.9"
+authors = [{ name = "Sovereign Engineering Studio", email = "security@hathoai.github.io" }]
+keywords = ["mcp", "model-context-protocol", "x402", "base", "usdc", "solidity", "seo", "pii", "log-forensics", "ai-agents"]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Topic :: Security",
+  "Topic :: Software Development :: Libraries",
+]
+
+[project.urls]
+Homepage = "https://hathoai.github.io/"
+Repository = "https://github.com/hathoai/sovereign-x402-mcp"
+Issues = "https://github.com/hathoai/sovereign-x402-mcp/issues"
+
+[project.scripts]
+sovereign-x402-mcp = "sovereign_x402_mcp.server:main"
+
+[tool.setuptools.packages.find]
+include = ["sovereign_x402_mcp*"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+

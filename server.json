@@ -1,0 +1,34 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-07-09/server.schema.json",
+  "name": "io.github.hathoai/sovereign-x402-mcp",
+  "description": "Zero-dependency MCP server for 6 deterministic Data Hygiene/PII, Technical SEO, Log Forensics & EVM/Solidity Security APIs payable per call in Base Mainnet USDC via x402.",
+  "repository": {
+    "url": "https://github.com/hathoai/sovereign-x402-mcp",
+    "source": "github"
+  },
+  "version": "1.0.0",
+  "packages": [
+    {
+      "registryType": "pypi",
+      "identifier": "sovereign-x402-mcp",
+      "version": "1.0.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "SOVEREIGN_X402_URL",
+          "description": "Optional override for the live x402 API gateway URL (auto-resolved from https://hathoai.github.io/api-live.json by default).",
+          "isRequired": false,
+          "isSecret": false
+        },
+        {
+          "name": "X402_PAYMENT_HEADER",
+          "description": "Optional x402 v1/v2 Base Mainnet USDC PAYMENT-SIGNATURE / X-PAYMENT base64 payload.",
+          "isRequired": false,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}
