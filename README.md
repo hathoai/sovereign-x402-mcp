@@ -1,8 +1,11 @@
 # sovereign-x402-mcp
 
-**Zero-dependency Model Context Protocol (MCP) server** connecting Claude Desktop, Cursor, Windsurf, Cline, and autonomous AI agents to **6 deterministic Engineering & Web3 Security APIs** settled per-call in **Base Mainnet USDC** via the [x402 Payment Protocol](https://x402.org) (PayAI Facilitator, zero API keys, zero subscriptions).
+**Zero-dependency Model Context Protocol (MCP) server** connecting Claude Desktop, Claude Code, Cursor, Windsurf, Cline, and autonomous AI agents to **8 deterministic Engineering, GEO & Web3 Security APIs** settled per-call in **Base Mainnet USDC** via the [x402 Payment Protocol](https://x402.org) (PayAI Facilitator, zero API keys, zero subscriptions).
 
-> **Permanent Hub & Browser Tools:** https://hathoai.github.io/
+> **Permanent 24/7 Cloud Gateway (x402scan Indexed, 0 warnings):** https://sovereign-x402-gateway.onrender.com
+> **Hosted Streamable HTTP MCP Endpoint (Zero Install):** `https://sovereign-x402-gateway.onrender.com/mcp`
+> **A2A Agent Card:** `https://sovereign-x402-gateway.onrender.com/.well-known/agent.json`
+> **Permanent Hub & 4 Free Browser Tools:** https://hathoai.github.io/
 > **x402 Discovery Registry:** `https://hathoai.github.io/api-live.json` -> `/.well-known/x402`
 > **Settlement Network:** Base Mainnet (`eip155:8453`) USDC (`0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913`)
 > **PayTo Address:** `0x24b41A1A536aA9969AEC93aDf2E2f4A9eC22c2Dc`
@@ -48,15 +51,34 @@ python3 -m sovereign_x402_mcp
 
 ---
 
-## Configure in Claude Desktop / Cursor / Windsurf
+## Configure in Claude Code / Claude Desktop / Cursor / Windsurf
 
-Add to `claude_desktop_config.json` or `.cursor/mcp.json`:
+### 1. Claude Code (1-Line Remote Streamable HTTP — Zero Local Install)
+
+```bash
+claude mcp add --transport http sovereign-x402 https://sovereign-x402-gateway.onrender.com/mcp
+```
+
+### 2. Cursor (`.cursor/mcp.json` — Hosted Streamable HTTP)
 
 ```json
 {
   "mcpServers": {
     "sovereign-x402": {
-      "command": "sovereign-x402-mcp",
+      "url": "https://sovereign-x402-gateway.onrender.com/mcp"
+    }
+  }
+}
+```
+
+### 3. Claude Desktop (`claude_desktop_config.json` — Local stdio)
+
+```json
+{
+  "mcpServers": {
+    "sovereign-x402": {
+      "command": "uvx",
+      "args": ["--from", "git+https://github.com/hathoai/sovereign-x402-mcp", "sovereign-x402-mcp"],
       "env": {
         "X402_PAYMENT_HEADER": ""
       }
@@ -65,18 +87,36 @@ Add to `claude_desktop_config.json` or `.cursor/mcp.json`:
 }
 ```
 
-Or without installing globally:
+### 4. Direct Python (`httpx`) & `cURL` Examples
 
-```json
-{
-  "mcpServers": {
-    "sovereign-x402": {
-      "command": "python3",
-      "args": ["-m", "sovereign_x402_mcp"],
-      "cwd": "/path/to/sovereign-x402-mcp"
-    }
-  }
-}
+**Python (`httpx`) — Discover live x402 pricing & test free AI-Search (GEO) scan:**
+```python
+import httpx
+
+BASE = "https://sovereign-x402-gateway.onrender.com"
+catalog = httpx.get(f"{BASE}/.well-known/x402").json()
+print("Endpoints:", len(catalog["resources"]), "PayTo:", catalog["payTo"])
+
+# Free live AI-Search (GEO) scan
+geo = httpx.post(f"{BASE}/api/geo/scan", json={"domain": "stripe.com"}).json()
+print("GEO Score:", geo["geo_ai_score"], geo["grade"])
+
+# Paid x402 call (returns HTTP 402 + PAYMENT-REQUIRED challenge until signed)
+r = httpx.post(f"{BASE}/v1/x402/evm-token-deep-intel", json={"chain": "base", "token_address": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913"})
+print("HTTP:", r.status_code, "Challenge header present:", "PAYMENT-REQUIRED" in r.headers)
+```
+
+**`cURL` — Inspect live MCP tools & x402 challenge:**
+```bash
+# List all 10 live MCP tools with typed JSON schemas
+curl -s -X POST https://sovereign-x402-gateway.onrender.com/mcp \
+  -H "Content-Type: application/json" \
+  -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}'
+
+# Probe Base Mainnet USDC x402 challenge ($0.01)
+curl -i -X POST https://sovereign-x402-gateway.onrender.com/v1/x402/evm-token-deep-intel \
+  -H "Content-Type: application/json" \
+  -d '{"chain":"base","token_address":"0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913"}'
 ```
 
 ### How x402 Per-Call Payment Works
