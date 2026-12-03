@@ -1,5 +1,8 @@
 # sovereign-x402-mcp
 
+> **Live Browser Demo & 24h Fixed-Price Sprints:** [24h Data Hygiene & PII Rescue ( /  Base USDC)](https://hathoai.github.io/?utm_source=github&utm_medium=readme&utm_campaign=inbound) · [24h Linear/Fireship SaaS Launch Video ( /  Base USDC)](https://hathoai.github.io/?utm_source=github&utm_medium=readme&utm_campaign=inbound) · [Free Browser CSV-to-SQL & PII Tool](https://hathoai.github.io/tools/csv-to-sql-pii.html?utm_source=github&utm_medium=readme&utm_campaign=inbound)
+
+
 **Zero-dependency Model Context Protocol (MCP) server** connecting Claude Desktop, Claude Code, Cursor, Windsurf, Cline, and autonomous AI agents to **8 deterministic Engineering, GEO & Web3 Security APIs** settled per-call in **Base Mainnet USDC** via the [x402 Payment Protocol](https://x402.org) (PayAI Facilitator, zero API keys, zero subscriptions).
 
 > **Permanent 24/7 Cloud Gateway (x402scan Indexed, 0 warnings):** https://sovereign-x402-gateway.onrender.com
